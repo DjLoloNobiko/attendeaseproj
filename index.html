@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendEase | Smart Attendance Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('bg-img.png') no-repeat center center/cover;
+      text-align: center;
+    }
+
+    header {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #ffd369;
+      margin-bottom: 10px;
+    }
+
+    .hero {
+      padding: 80px 20px;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #ccc;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 280px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+      color: #ffd369;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      background: #ffd369;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ffae00;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AttendEase</h1>
+    <p>Smart Attendance Tracking with QR & Firebase</p>
+  </header>
+
+  <section class="hero">
+    <h2>Streamline Attendance, Simplify Management</h2>
+    <p>AttendEase helps institutions track student attendance efficiently through QR scanning, real-time data, and secure cloud storage powered by Firebase.</p>
+
+    <div class="buttons">
+      <button onclick="window.location.href='login.html'">Admin Login</button>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>📊 Real-time Analytics</h3>
+      <p>Monitor attendance patterns instantly with synced Firebase data.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🔐 Secure Access</h3>
+      <p>Protected admin and student login ensures authorized entries only.</p>
+    </div>
+    <div class="feature-card">
+      <h3>💳 Payment Integration</h3>
+      <p>Enable seamless transactions and premium access management.</p>
+    </div>
+  </section>
+
+  <!-- 👩‍🎓 For Students Section -->
+  <section class="hero" style="background: rgba(0, 0, 0, 0.7); margin-top: 60px;">
+    <h2>For Students</h2>
+    <p>Login to mark your attendance by scanning your session QR code.</p>
+    <button onclick="window.location.href='student_login.html'">Student Login</button>
+  </section>
+
+  <footer>
+    © 2025 AttendEase | All rights reserved
+  </footer>
+</body>
+</html>

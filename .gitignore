@@ -1,0 +1,27 @@
+
+# Node
+node_modules/
+npm-debug.log
+package-lock.json
+
+# VS Code
+.vscode/
+
+# Firebase admin/service account keys (don't commit these)
+firebase-admin-tools/*.json
+firebase-admin-tools/*.pem
+
+# Environment files
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+
+# Misc
+*.log

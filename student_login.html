@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendEase | Student Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      background: url('bg-img.png') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      background: rgba(0, 0, 0, 0.75);
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffd369;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    button {
+      width: 100%;
+      background: #ffd369;
+      color: #000;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffae00;
+    }
+
+    a {
+      color: #ffd369;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .toggle {
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .success {
+      color: #6fffa8;
+    }
+
+    .error {
+      color: #ff7070;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Student Portal</h1>
+    <p>Login or Register to mark your attendance</p>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <div class="toggle">
+        Don't have an account? <a id="showRegister">Register here</a>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" style="display:none;">
+      <input type="email" id="regEmail" placeholder="Email" required />
+      <input type="password" id="regPassword" placeholder="Password" required />
+      <button type="submit">Register</button>
+      <div class="toggle">
+        Already have an account? <a id="showLogin">Login here</a>
+      </div>
+    </form>
+
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { 
+      getAuth, 
+      signInWithEmailAndPassword, 
+      createUserWithEmailAndPassword, 
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    // 🔧 Replace this config with your Firebase setup
+   const firebaseConfig = {
+  apiKey: "AIzaSyBOCezha3tiuu7AbebHW67qNibMFfJACkI",
+  authDomain: "attendease-3a0af.firebaseapp.com",
+  databaseURL: "https://attendease-3a0af-default-rtdb.firebaseio.com",
+  projectId: "attendease-3a0af",
+  storageBucket: "attendease-3a0af.firebasestorage.app",
+  messagingSenderId: "946857750907",
+  appId: "1:946857750907:web:dce4daa241b47483db4dde",
+  measurementId: "G-1T11JE7NKM"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const showStatus = (msg, type="success") => {
+      statusMsg.textContent = msg;
+      statusMsg.className = `status ${type}`;
+    };
+
+    // Toggle Forms
+    document.getElementById("showRegister").onclick = () => {
+      loginForm.style.display = "none";
+      registerForm.style.display = "block";
+      statusMsg.textContent = "";
+    };
+    document.getElementById("showLogin").onclick = () => {
+      registerForm.style.display = "none";
+      loginForm.style.display = "block";
+      statusMsg.textContent = "";
+    };
+
+    // Register
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        showStatus("🎉 Account created successfully!", "success");
+        registerForm.reset();
+        registerForm.style.display = "none";
+        loginForm.style.display = "block";
+      } catch (err) {
+        showStatus("❌ " + err.message, "error");
+      }
+    });
+
+    // Login
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showStatus("✅ Login successful! Redirecting...", "success");
+        setTimeout(() => (window.location.href = "scan.html"), 1500);
+      } catch (err) {
+        showStatus("❌ " + err.message, "error");
+      }
+    });
+
+    // Auto redirect if already logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        window.location.href = "scan.html";
+      }
+    });
+  </script>
+</body>
+</html>
